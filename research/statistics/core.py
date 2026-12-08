@@ -1,6 +1,5 @@
 """Small Decimal reference statistics. Population/sample conventions are explicit."""
-from decimal import Decimal, localcontext
-from math import prod
+from decimal import Decimal
 
 def _xs(values):
     x=[v if isinstance(v,Decimal) else Decimal(str(v)) for v in values]
@@ -50,3 +49,32 @@ def drawdowns(prices):
     for p in x:
         peak=max(peak,p); out.append(p/peak-1)
     return out
+
+def log_returns(prices):
+    """Natural log price ratios; Decimal.ln rounds under the active context."""
+    x=_xs(prices)
+    if any(v<=0 for v in x): raise ValueError('prices must be positive')
+    return [(b/a).ln() for a,b in zip(x,x[1:])]
+
+def rolling_mean(values, window):
+    x=_xs(values)
+    if not isinstance(window,int) or window<=0 or window>len(x): raise ValueError('window must be integer in [1,n]')
+    return [mean(x[i:i+window]) for i in range(len(x)-window+1)]
+
+def covariance(x, y, sample=False):
+    a,b=_xs(x),_xs(y)
+    if len(a)!=len(b): raise ValueError('paired series must have equal length')
+    n=len(a)-(1 if sample else 0)
+    if n<=0: raise ValueError('insufficient observations')
+    ma,mb=mean(a),mean(b)
+    return sum(((u-ma)*(v-mb) for u,v in zip(a,b)),Decimal(0))/n
+
+def correlation(x,y):
+    c=covariance(x,y)
+    denom=stdev(x)*stdev(y)
+    if denom==0: raise ValueError('correlation undefined for constant series')
+    return c/denom
+
+def annualized_volatility(returns, periods_per_year, sample=True):
+    if not isinstance(periods_per_year,int) or periods_per_year<=0: raise ValueError('positive integer periods_per_year required')
+    return stdev(returns,sample)*Decimal(periods_per_year).sqrt()

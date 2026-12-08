@@ -4,7 +4,7 @@ from quality import replay, bitstamp_quality, stablecoin_quality
 class QualityTests(unittest.TestCase):
  def test_replay_independent_hash_and_size(self):
   raw=b'{"data":{"ohlc":[]}}'; import hashlib
-  m={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+  digest=hashlib.sha256(raw).hexdigest(); m={'bytes':len(raw),'sha256':digest,'artifact':digest+'.json'}
   self.assertEqual(replay(raw,m)['rows'],0)
   m['bytes']+=1
   with self.assertRaises(ValueError): replay(raw,m)
