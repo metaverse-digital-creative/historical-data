@@ -1,6 +1,6 @@
 import unittest
 from decimal import Decimal as D
-from core import mean,median,quantile,variance,stdev,simple_returns,cumulative_return,drawdowns,log_returns,rolling_mean,covariance,correlation
+from core import mean,median,quantile,variance,stdev,simple_returns,cumulative_return,drawdowns,log_returns,rolling_mean,covariance,correlation,annualized_volatility
 
 class ReferenceTests(unittest.TestCase):
  def test_exact_reference_values(self):
@@ -14,6 +14,7 @@ class ReferenceTests(unittest.TestCase):
   self.assertEqual(covariance([1,2,3],[2,4,6]),D(4)/D(3))
   self.assertEqual(correlation([1,2,3],[2,4,6]),D(1))
   self.assertAlmostEqual(float(log_returns([1,2])[0]),__import__('math').log(2),places=14)
+  self.assertAlmostEqual(float(annualized_volatility([D('-.1'),D('.1')],252)),float(__import__('statistics').stdev([-.1,.1])*(252**.5)),14)
  def test_bad_boundaries(self):
   for values in ([],[D('NaN')]):
    with self.assertRaises(ValueError): mean(values)

@@ -16,6 +16,7 @@ def report():
         results[source]={'evidence':replay(raw,m)}
         obj=json.loads(raw)
         results[source]['quality']=bitstamp_quality(obj) if source.startswith('bitstamp') else stablecoin_quality(obj)
+        if results[source]['quality']['errors']: raise ValueError(f"quality gate failed for {source}: {results[source]['quality']['errors']}")
     return results
 if __name__=='__main__':
     out=report(); print(json.dumps(out,indent=2))
