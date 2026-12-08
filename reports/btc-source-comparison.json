@@ -1,0 +1,26 @@
+{
+  "method": "Bitstamp close minus Coinbase close; exact UTC daily timestamps; sample SD of simple returns annualized by sqrt(365)",
+  "rows": 31,
+  "first_utc": 1514764800,
+  "last_utc": 1517356800,
+  "mae_usd": "47.45903225806451612903225806",
+  "rmse_usd": "63.37702415167961043859195803",
+  "median_absolute_deviation_usd": "39.61",
+  "maximum_absolute_deviation_usd": "183.67",
+  "mean_absolute_relative_difference": "0.0038277773649194488054857288",
+  "p95_absolute_deviation_usd_type7": "138.5600",
+  "bitstamp_annualized_volatility": "1.228218253350762453001927059",
+  "coinbase_annualized_volatility": "1.187544831448479857396793947",
+  "volatility_relative_difference": "0.034250009620834395408641614",
+  "bitstamp_max_drawdown": "-0.4185893955976995475714693052",
+  "coinbase_max_drawdown": "-0.4154625507120596011811223938",
+  "source_sha256": {
+    "bitstamp": "e26cad0f5699c45ff36ad5baa2b0f4979d9bfdb08e19f24953ff3054b8ef7dc8",
+    "coinbase": "8bc3a5b632d4dcebee3f612a9a86aa207609accdcb89f30d5acb5991da519eba"
+  },
+  "source_bytes": {
+    "bitstamp": 4272,
+    "coinbase": 1867
+  },
+  "limitations": "Different venues and candle construction; close-to-close is not a factual error metric; short sample cannot establish general provider sensitivity; no contemporaneous revision snapshot."
+}
