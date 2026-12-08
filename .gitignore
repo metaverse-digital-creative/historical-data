@@ -1,0 +1,6 @@
+/.local-data/
+/data/raw/
+/data/normalized/
+__pycache__/
+*.py[cod]
+.venv/
