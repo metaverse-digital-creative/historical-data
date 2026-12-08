@@ -1,0 +1,15 @@
+{
+  "method": "Bitstamp close minus Coinbase close; matched exact UTC daily open timestamps",
+  "rows": 31,
+  "first_utc": 1514764800,
+  "last_utc": 1517356800,
+  "mae_usd": "47.45903225806451612903225806",
+  "rmse_usd": "63.37702415167961043859195803",
+  "median_absolute_deviation_usd": "39.61",
+  "maximum_absolute_deviation_usd": "183.67",
+  "mean_absolute_relative_difference": "0.0038277773649194488054857288",
+  "p95_absolute_deviation_usd_type7": "138.5600",
+  "source_sha256": "8bc3a5b632d4dcebee3f612a9a86aa207609accdcb89f30d5acb5991da519eba",
+  "source_bytes": 1867,
+  "limitations": "Different venues and candle construction; close-to-close is not a factual error metric; no contemporaneous revision snapshot."
+}
