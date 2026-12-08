@@ -1,0 +1,35 @@
+{
+  "bitstamp-btcusd-2018-01": {
+    "evidence": {
+      "sha256": "e26cad0f5699c45ff36ad5baa2b0f4979d9bfdb08e19f24953ff3054b8ef7dc8",
+      "bytes": 4272,
+      "rows": 31
+    },
+    "quality": {
+      "pair": "BTC/USD",
+      "rows": 31,
+      "first_utc": "2018-01-01T00:00:00+00:00",
+      "last_utc": "2018-01-31T00:00:00+00:00",
+      "duplicate_timestamps": 0,
+      "non_daily_steps_days": [],
+      "errors": [],
+      "complete_candle_proven": false
+    }
+  },
+  "defillama-stablecoin-history": {
+    "evidence": {
+      "sha256": "47f152c72d93732cd2bb3495ffdac41d7764851c75e7f2ba0bd05b9ea42341f0",
+      "bytes": 1390632,
+      "rows": 3297
+    },
+    "quality": {
+      "rows": 3297,
+      "first_utc": "2017-11-29T00:00:00+00:00",
+      "last_utc": "2026-12-08T00:00:00+00:00",
+      "duplicate_dates": 0,
+      "non_increasing_dates": 0,
+      "errors": [],
+      "daily_completeness_assumed": false
+    }
+  }
+}
