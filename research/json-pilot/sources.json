@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "bitstamp-btcusd-2018-01",
+      "url": "https://www.bitstamp.net/api/v2/ohlc/btcusd/?step=86400&limit=31&start=1514764800&end=1517356800",
+      "docs": "https://www.bitstamp.net/api/",
+      "kind": "bitstamp_ohlc",
+      "instrument": "BTC/USD",
+      "interval_seconds": 86400,
+      "requested_start": "2018-01-01T00:00:00Z",
+      "requested_end": "2018-01-31T00:00:00Z",
+      "redistribution": "unreviewed"
+    },
+    {
+      "id": "defillama-stablecoin-history",
+      "url": "https://stablecoins.llama.fi/stablecoincharts/all",
+      "docs": "https://api-docs.defillama.com/",
+      "kind": "stablecoin_history",
+      "instrument": "aggregate stablecoin history",
+      "redistribution": "unreviewed"
+    }
+  ]
+}
